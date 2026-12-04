@@ -34,6 +34,14 @@ for _, p in ipairs({ "ctrl+b", "ctrl+a" }) do
   bind("r", "client.config.reload")
 end
 
+-- Cmd+Shift+V pastes a clipboard image as a path, uploading it to remote panes.
+-- Mac only: clone github.com/pablasso/rex-image-paste into ~/.config/rex/. Skipped where missing.
+local has_paste, image_paste = pcall(require, "rex-image-paste")
+if has_paste then
+  image_paste.setup()
+  rex.bind("cmd+shift+v", "image_paste")
+end
+
 -- M-arrows move between panes, no prefix.
 rex.bind("alt+left", "pane.focus.left")
 rex.bind("alt+right", "pane.focus.right")
