@@ -255,6 +255,13 @@ else
     ln -s $BEN_CONFIG_DIR/.tmux.conf $XDG_CONFIG_HOME/tmux/tmux.conf
 fi
 
+# Link the Rex config file.
+mkdir -p $XDG_CONFIG_HOME/rex
+if [ -e $XDG_CONFIG_HOME/rex/init.lua ] && [ ! -L $XDG_CONFIG_HOME/rex/init.lua ]; then
+    mv $XDG_CONFIG_HOME/rex/init.lua $XDG_CONFIG_HOME/rex/init.lua.bak
+fi
+ln -sfn $BEN_CONFIG_DIR/rex/init.lua $XDG_CONFIG_HOME/rex/init.lua
+
 # Install TPM
 if [ ! -d $XDG_CONFIG_HOME/tmux/plugins/tpm ]; then
     echo "Installing TPM..."
