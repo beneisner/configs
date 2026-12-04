@@ -5,8 +5,8 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-# Use TMUX on every start, unless we're SSH-ing in.
-if [[ -n $SSH_CONNECTION ]]; then
+# Use TMUX on every start, unless we're SSH-ing in or in Rex (Rex multiplexes itself).
+if [[ -n $SSH_CONNECTION || -n $REX_BLOCK ]]; then
   ZSH_TMUX_AUTOSTART=false
 # Use TMUX on every start, except when using the vscode terminal.
 elif [ "$TERM_PROGRAM" = "vscode" ] || [ "$TERM_PROGRAM" = "zed" ]; then 
